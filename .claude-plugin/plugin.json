@@ -1,0 +1,9 @@
+{
+  "name": "repo-digest",
+  "version": "1.0.0",
+  "description": "Generate comprehensive repository digest reports with directory tree, core modules, dependency graph, build methods, and test methods.",
+  "author": {
+    "name": "dzwhome"
+  },
+  "license": "MIT"
+}
