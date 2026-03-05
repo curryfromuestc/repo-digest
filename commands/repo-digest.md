@@ -18,7 +18,7 @@ Generate a standardized repository analysis report by launching parallel subagen
 
 1. If `$ARGUMENTS` contains a path argument (not starting with `--`), use it as the repo path. Otherwise use the current working directory.
 2. If `$ARGUMENTS` contains `--output <path>`, save the final report to that file path instead of printing to stdout.
-3. Verify the path exists and contains files. If empty or nonexistent, report: "Target path does not exist or is empty." and stop.
+3. Verify the path exists and contains files. If empty or nonexistent, report: "目标路径不存在或为空。" and stop.
 4. If a `.git` directory exists at the target path, run `git -C <path> rev-parse HEAD` to record the commit hash. Store as `SNAPSHOT`.
 5. Extract the repo name from the directory basename.
 
@@ -46,8 +46,8 @@ Run quick checks to determine which subagents are needed. Use Glob and Bash to d
 
 Report to the user what was detected before launching agents:
 ```
-Preflight: BUILD_NEEDED=yes/no, TEST_NEEDED=yes/no, LARGE_REPO=yes/no
-Launching N subagents...
+预检：BUILD_NEEDED=yes/no, TEST_NEEDED=yes/no, LARGE_REPO=yes/no
+正在启动 N 个子代理...
 ```
 
 ## Phase 3: Launch Subagents in Parallel
@@ -57,42 +57,42 @@ Launch all needed subagents in a SINGLE response using multiple Agent tool calls
 **Always launch these 2 agents:**
 
 1. **structure-scanner** (subagent_type: "general-purpose")
-   Prompt: "Analyze the repository at <path>. LARGE_REPO=<yes/no>. Do the following:
-   - Build a directory tree excluding .git, node_modules, __pycache__, .venv, venv, vendor, dist, build, .tox, .mypy_cache, .pytest_cache, *.egg-info. If LARGE_REPO=yes, limit depth to 2. Otherwise allow up to 4 levels. If .gitmodules exists, mark submodules with [submodule]. If symlink cycles detected, mark [symlink cycle].
-   - Count files by extension (top 10).
-   - Count total lines of source code (exclude binary files: .png, .jpg, .gif, .bin, .so, .o, .pyc, .whl, .tar, .gz, .zip, .pdf, .ico, .woff, .ttf, .mp3, .mp4).
-   - Identify primary language(s).
-   - Output everything as plain text. Start output with === STRUCTURE_START === and end with === STRUCTURE_END ===."
+   Prompt: "分析位于 <path> 的代码仓库。LARGE_REPO=<yes/no>。执行以下任务：
+   - 构建目录树，排除 .git, node_modules, __pycache__, .venv, venv, vendor, dist, build, .tox, .mypy_cache, .pytest_cache, *.egg-info。如果 LARGE_REPO=yes，限制深度为 2 层。否则允许最多 4 层。如果存在 .gitmodules，用 [submodule] 标记子模块。如果检测到符号链接循环，标记为 [symlink cycle]。
+   - 按扩展名统计文件数（前 10 名）。
+   - 统计源代码总行数（排除二进制文件：.png, .jpg, .gif, .bin, .so, .o, .pyc, .whl, .tar, .gz, .zip, .pdf, .ico, .woff, .ttf, .mp3, .mp4）。
+   - 识别主要编程语言。
+   - 以纯文本格式输出所有内容。输出以 === STRUCTURE_START === 开始，以 === STRUCTURE_END === 结束。"
 
 2. **module-analyzer** (subagent_type: "general-purpose")
-   Prompt: "Analyze the repository at <path>. Do the following:
-   - Read top-level documentation (README.md, CLAUDE.md, doc/, docs/) to understand project purpose. Write a one-paragraph summary.
-   - Identify main source directories by language conventions: Python (__init__.py), C/C++ (.c, .h, .cpp, .hpp), JS/TS (index.js/ts or package.json main), Rust (src/ with lib.rs/main.rs), Go (.go files).
-   - For each core module, read its entry point and summarize in one sentence.
-   - Trace internal dependencies: Python (import/from..import), C/C++ (#include with double quotes), JS/TS (relative imports), Go/Rust (local module references).
-   - Build an ASCII dependency diagram using only +, -, |, >, v, ^, /, \, * characters. Show modules as boxes with arrows for dependencies. If more than 50 modules, group by top-level directory.
-   - Output everything as plain text. Start with === MODULE_START === and end with === MODULE_END ===."
+   Prompt: "分析位于 <path> 的代码仓库。执行以下任务：
+   - 阅读顶层文档（README.md, CLAUDE.md, doc/, docs/）以理解项目目的。写一段总结。
+   - 根据语言约定识别主要源代码目录：Python (__init__.py), C/C++ (.c, .h, .cpp, .hpp), JS/TS (index.js/ts 或 package.json main), Rust (src/ 包含 lib.rs/main.rs), Go (.go 文件)。
+   - 对于每个核心模块，阅读其入口点并用一句话总结。
+   - 追踪内部依赖关系：Python (import/from..import), C/C++ (#include 双引号), JS/TS (相对导入), Go/Rust (本地模块引用)。
+   - 使用 ASCII 字符（仅限 +, -, |, >, v, ^, /, \, *）构建依赖关系图。用方框表示模块，用箭头表示依赖。如果超过 50 个模块，按顶层目录分组。
+   - 以纯文本格式输出所有内容。以 === MODULE_START === 开始，以 === MODULE_END === 结束。"
 
 **Conditionally launch:**
 
 3. **build-inspector** (subagent_type: "general-purpose", only if BUILD_NEEDED=yes)
-   Prompt: "Analyze the build system of the repository at <path>. Do the following:
-   - Identify all build system files (Makefile, CMakeLists.txt, setup.py, pyproject.toml, package.json, Cargo.toml, go.mod, BUILD, flake.nix, build.gradle, pom.xml, build.sh, install.sh).
-   - Read each and extract: build tool name/version, external dependency list with version constraints, build targets/entry points, environment requirements (language version, system libraries, hardware).
-   - Check for lockfiles (poetry.lock, Pipfile.lock, package-lock.json, yarn.lock, Cargo.lock, go.sum). If found, note as authoritative dependency source.
-   - Generate step-by-step build instructions a beginner could follow.
-   - If multiple build systems found (e.g. monorepo), report each separately.
-   - Output as plain text. Start with === BUILD_START === and end with === BUILD_END ===."
+   Prompt: "分析位于 <path> 的代码仓库的构建系统。执行以下任务：
+   - 识别所有构建系统文件（Makefile, CMakeLists.txt, setup.py, pyproject.toml, package.json, Cargo.toml, go.mod, BUILD, flake.nix, build.gradle, pom.xml, build.sh, install.sh）。
+   - 阅读每个文件并提取：构建工具名称/版本、外部依赖列表及版本约束、构建目标/入口点、环境要求（语言版本、系统库、硬件）。
+   - 检查锁文件（poetry.lock, Pipfile.lock, package-lock.json, yarn.lock, Cargo.lock, go.sum）。如果找到，标注为权威依赖来源。
+   - 生成初学者可以遵循的逐步构建说明。
+   - 如果发现多个构建系统（例如 monorepo），分别报告每个。
+   - 以纯文本格式输出。以 === BUILD_START === 开始，以 === BUILD_END === 结束。"
 
 4. **test-inspector** (subagent_type: "general-purpose", only if TEST_NEEDED=yes)
-   Prompt: "Analyze the test and simulation setup of the repository at <path>. Do the following:
-   - Identify test framework from config files and import patterns (pytest, unittest, jest, mocha, vitest, gtest, go test, cargo test, etc.).
-   - Count test files and estimate test count by grepping: Python (def test_, class Test), C/C++ (TEST\(, TEST_F\(), JS/TS (it\(, test\(, describe\(), Go (func Test), Rust (#[test]).
-   - Search for simulation/benchmark methods: keywords (simulate, simulation, benchmark, perf, mock, fixture, fake) in file names and content, dedicated directories (benchmarks/, bench/, simulation/, sim/).
-   - Generate step-by-step 'how to run tests' instructions.
-   - Generate 'how to run simulations/benchmarks' instructions if found.
-   - If no simulation/benchmark found, state: 'No simulation or benchmark methods detected.'
-   - Output as plain text. Start with === TEST_START === and end with === TEST_END ===."
+   Prompt: "分析位于 <path> 的代码仓库的测试和仿真设置。执行以下任务：
+   - 从配置文件和导入模式识别测试框架（pytest, unittest, jest, mocha, vitest, gtest, go test, cargo test 等）。
+   - 统计测试文件数量，并通过 grep 估算测试数量：Python (def test_, class Test), C/C++ (TEST\(, TEST_F\(), JS/TS (it\(, test\(, describe\(), Go (func Test), Rust (#[test])。
+   - 搜索仿真/基准测试方法：在文件名和内容中搜索关键词（simulate, simulation, benchmark, perf, mock, fixture, fake），专用目录（benchmarks/, bench/, simulation/, sim/）。
+   - 生成逐步的"如何运行测试"说明。
+   - 如果找到仿真/基准测试，生成"如何运行仿真/基准测试"说明。
+   - 如果未找到仿真/基准测试，说明："未检测到仿真或基准测试方法。"
+   - 以纯文本格式输出。以 === TEST_START === 开始，以 === TEST_END === 结束。"
 
 ## Phase 4: Aggregate and Deduplicate
 
@@ -105,7 +105,7 @@ After all agents return results:
    - Import-inferred entries: lowest confidence (no version info)
    - When the same dependency appears from multiple sources, keep the highest-confidence version.
 3. **Config file references**: If the same config file (e.g. pyproject.toml) is mentioned by multiple agents, reference it once but note all its roles.
-4. If any agent failed or returned empty output, include a warning: "Warning: <section> analysis was incomplete."
+4. If any agent failed or returned empty output, include a warning: "警告：<section> 分析不完整。"
 
 ## Phase 5: Format Output
 
@@ -113,100 +113,99 @@ Assemble the final report using this exact template. All diagrams use ASCII char
 
 ```
 ================================================================
-              REPOSITORY DIGEST: <repo_name>
+              代码仓库摘要：<repo_name>
 ================================================================
-Generated : <date>
-Path      : <absolute_path>
-Snapshot  : <commit_hash or "non-git repository">
+生成时间  : <date>
+路径      : <absolute_path>
+快照      : <commit_hash or "非 git 仓库">
 
 ================================================================
-1. DIRECTORY STRUCTURE
+1. 目录结构
 ================================================================
 
 <ASCII tree from structure-scanner>
 
-File Statistics:
-  Total files       : NNN
-  Total directories : NNN
-  Primary languages : X, Y
-  Lines of code     : ~NNN
+文件统计：
+  总文件数      : NNN
+  总目录数      : NNN
+  主要语言      : X, Y
+  代码行数      : ~NNN
 
-Extension Breakdown:
-  .py  : NNN files
-  .c   : NNN files
+扩展名分布：
+  .py  : NNN 个文件
+  .c   : NNN 个文件
   ...
 
 ================================================================
-2. PROJECT PURPOSE
+2. 项目目的
 ================================================================
 
 <One paragraph summary from module-analyzer>
 
 ================================================================
-3. CORE MODULES
+3. 核心模块
 ================================================================
 
 <ASCII box diagram from module-analyzer>
 
-Module List:
+模块列表：
   - module_a : <one-sentence description>
   - module_b : <one-sentence description>
   ...
 
 ================================================================
-4. DEPENDENCY GRAPH
+4. 依赖关系图
 ================================================================
 
-External Dependencies:
-  <name> <version> (source: lockfile/manifest/import-inferred)
+外部依赖：
+  <name> <version> (来源: lockfile/manifest/import-inferred)
   ...
 
-Internal Module Dependencies:
+内部模块依赖：
   <ASCII arrow diagram from module-analyzer>
 
 ================================================================
-5. BUILD METHOD
+5. 构建方法
 ================================================================
 
-Build System : <name or "none detected">
-Config Files : <list>
+构建系统    : <name or "未检测到">
+配置文件    : <list>
 
-Environment Requirements:
+环境要求：
   - <requirement>
   ...
 
-How to Build:
+构建步骤：
   1. <step>
   2. <step>
   ...
 
 ================================================================
-6. SIMULATION / BENCHMARK METHOD
+6. 仿真/基准测试方法
 ================================================================
 
-<description from test-inspector, or "No simulation or benchmark
-methods detected in this repository.">
+<description from test-inspector, or "此仓库中未检测到仿真或基准测试方法。">
 
 ================================================================
-7. TEST METHOD
+7. 测试方法
 ================================================================
 
-Test Framework  : <name or "none detected">
-Test Files      : NNN
-Est. Test Count : NNN
+测试框架    : <name or "未检测到">
+测试文件数  : NNN
+估计测试数  : NNN
 
-How to Run Tests:
+运行测试步骤：
   1. <step>
   2. <step>
   ...
 
 ================================================================
-                    END OF DIGEST
+                    摘要结束
 ================================================================
 ```
 
-If BUILD_NEEDED was no, Section 5 should contain: "No formal build system detected."
-If TEST_NEEDED was no, Sections 6 and 7 should contain: "No tests detected." and "No simulation or benchmark methods detected."
+If BUILD_NEEDED was no, Section 5 should contain: "未检测到正式的构建系统。"
+If TEST_NEEDED was no, Sections 6 and 7 should contain: "未检测到测试。" and "此仓库中未检测到仿真或基准测试方法。"
 
 ## Phase 6: Present Report
 
@@ -214,6 +213,6 @@ If `--output <path>` was specified, write the report to that file using the Writ
 
 Report completion:
 ```
-Digest complete. Analyzed N files across M directories.
-Agents used: structure-scanner, module-analyzer[, build-inspector][, test-inspector].
+摘要生成完成。分析了 N 个文件，跨越 M 个目录。
+使用的代理：structure-scanner, module-analyzer[, build-inspector][, test-inspector]。
 ```
