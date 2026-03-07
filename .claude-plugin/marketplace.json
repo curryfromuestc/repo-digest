@@ -1,0 +1,14 @@
+{
+  "name": "repo-digest",
+  "owner": {
+    "name": "curryfromuestc"
+  },
+  "plugins": [
+    {
+      "name": "repo-digest",
+      "source": "./",
+      "description": "Generate comprehensive repository digest reports with directory tree, core modules, dependency graph, build methods, and test methods.",
+      "version": "1.0.0"
+    }
+  ]
+}
