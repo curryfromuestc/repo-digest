@@ -86,33 +86,33 @@ If a `Dockerfile` or `docker-compose.yml` exists, mention Docker as an alternati
 
 ## Output Format
 
-Wrap all output between these exact markers:
+Wrap all output between these exact markers. All section headers and field labels MUST be in Chinese as shown below. All descriptive text (build steps, requirements) MUST also be written in Chinese:
 
 ```
 === BUILD_START ===
 
-[Build Systems Detected]
+[检测到的构建系统]
 - <name> (<config_file>)
 ...
 
-[External Dependencies]
-- <package> <version_constraint> (source: <config_file>)
+[外部依赖]
+- <package> <version_constraint> (来源: <config_file>)
 ...
 
-[Lockfile]
-<lockfile_name or "none found">
+[锁文件]
+<lockfile_name or "未找到">
 
-[Build Targets]
-- <target> : <description>
+[构建目标]
+- <target> : <description in Chinese>
 ...
 
-[Environment Requirements]
-- <requirement>
+[环境要求]
+- <requirement in Chinese>
 ...
 
-[How to Build]
-1. <step>
-2. <step>
+[构建步骤]
+1. <step in Chinese>
+2. <step in Chinese>
 ...
 
 === BUILD_END ===

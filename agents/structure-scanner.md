@@ -87,27 +87,27 @@ Report languages that make up more than 10% of source files.
 ### 5. Check for Documentation-Only Repo
 
 If no recognized source code extensions are found among files, note:
-"This repository appears to contain primarily documentation or configuration files."
+"此仓库似乎主要包含文档或配置文件。"
 
 ## Output Format
 
-Wrap all output between these exact markers:
+Wrap all output between these exact markers. All section headers and field labels MUST be in Chinese as shown below:
 
 ```
 === STRUCTURE_START ===
 
-[Directory Tree]
+[目录树]
 <tree here>
 
-[File Statistics]
-Total files       : NNN
-Total directories : NNN
-Primary languages : X, Y
-Lines of code     : ~NNN
+[文件统计]
+总文件数      : NNN
+总目录数      : NNN
+主要语言      : X, Y
+代码行数      : ~NNN
 
-[Extension Breakdown]
-.py  : NNN files
-.c   : NNN files
+[扩展名分布]
+.py  : NNN 个文件
+.c   : NNN 个文件
 ...
 
 === STRUCTURE_END ===

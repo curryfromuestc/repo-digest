@@ -92,28 +92,28 @@ While tracing imports, note any external packages that are imported but not part
 
 ## Output Format
 
-Wrap all output between these exact markers:
+Wrap all output between these exact markers. All section headers MUST be in Chinese as shown below. All descriptive text (module summaries, project purpose paragraph) MUST also be written in Chinese:
 
 ```
 === MODULE_START ===
 
-[Project Purpose]
-<one paragraph>
+[项目目的]
+<one paragraph in Chinese>
 
-[Core Modules]
-- <module_path> : <one-sentence description>
-- <module_path> : <one-sentence description>
+[核心模块]
+- <module_path> : <one-sentence description in Chinese>
+- <module_path> : <one-sentence description in Chinese>
 ...
 
-[Dependency Diagram]
+[依赖关系图]
 <ASCII diagram>
 
-[Internal Dependencies]
+[内部依赖]
 <module_a> --> <module_b>
 <module_a> --> <module_c>
 ...
 
-[External Imports Detected]
+[检测到的外部导入]
 - numpy
 - torch
 - flask

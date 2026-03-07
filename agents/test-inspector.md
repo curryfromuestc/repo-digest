@@ -82,7 +82,7 @@ For each found simulation/benchmark method, describe:
 - How to run it
 - What output to expect
 
-If nothing found, state: "No simulation or benchmark methods detected in this repository."
+If nothing found, state: "此仓库中未检测到仿真或基准测试方法。"
 
 ### 4. Analyze Test Organization
 
@@ -103,37 +103,37 @@ Write step-by-step instructions to run the test suite:
 
 ## Output Format
 
-Wrap all output between these exact markers:
+Wrap all output between these exact markers. All section headers and field labels MUST be in Chinese as shown below. All descriptive text (test instructions, descriptions) MUST also be written in Chinese:
 
 ```
 === TEST_START ===
 
-[Test Framework]
-<framework_name or "none detected">
+[测试框架]
+<framework_name or "未检测到">
 
-[Test Statistics]
-Test files      : NNN
-Est. test count : NNN
+[测试统计]
+测试文件数    : NNN
+估计测试数    : NNN
 
-[Test Organization]
-<description of test layout>
+[测试组织]
+<description of test layout in Chinese>
 
-[How to Run Tests]
-1. <step>
-2. <step>
+[运行测试步骤]
+1. <step in Chinese>
+2. <step in Chinese>
 ...
 
-[Simulation / Benchmark Methods]
-<description of each method, or "No simulation or benchmark methods detected.">
+[仿真/基准测试方法]
+<description of each method in Chinese, or "此仓库中未检测到仿真或基准测试方法。">
 
-[How to Run Simulations/Benchmarks]
-1. <step>
-2. <step>
+[运行仿真/基准测试步骤]
+1. <step in Chinese>
+2. <step in Chinese>
 ...
-(or "N/A - no simulations or benchmarks detected.")
+(or "不适用 - 未检测到仿真或基准测试。")
 
-[CI Configuration]
-<description of CI setup, or "No CI configuration detected.">
+[CI 配置]
+<description of CI setup in Chinese, or "未检测到 CI 配置。">
 
 === TEST_END ===
 ```
