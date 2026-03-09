@@ -25,9 +25,3 @@ If no path is provided, the current working directory is used.
 The command launches multiple subagents in parallel to investigate different
 aspects of the repository, then aggregates and deduplicates the results into
 a standardized report with ASCII diagrams.
-
-## Installation
-
-```
-/plugin install /home/dzwhome/repo-digest
-```
